@@ -1,21 +1,27 @@
 const sum = require('../src/sum');
+const contactsPage = require('../src/contacts');
 
 if (sum(2, 2) !== 4) {
   console.error('sum broken');
   process.exit(1);
 }
 
-if (!sum.contactsPage || sum.contactsPage.path !== '/contacts') {
+if (sum.contactsPage !== contactsPage) {
+  console.error('contacts page not wired into app');
+  process.exit(1);
+}
+
+if (contactsPage.path !== '/contacts') {
   console.error('contacts page missing');
   process.exit(1);
 }
 
-if (sum.contactsPage.heading !== 'Контакты') {
+if (contactsPage.heading !== 'Контакты') {
   console.error('contacts heading broken');
   process.exit(1);
 }
 
-const feedbackForm = sum.contactsPage.feedbackForm;
+const feedbackForm = contactsPage.feedbackForm;
 if (!feedbackForm || feedbackForm.fields.length !== 3) {
   console.error('feedback form missing');
   process.exit(1);
